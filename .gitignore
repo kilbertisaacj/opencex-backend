@@ -1,34 +1,55 @@
+# Python
 *.pyc
 *.pyo
-__pycache__
+__pycache__/
+
+# Environment
+.env
+venv/
+env/
+
+# OS
 .DS_Store
-.cache
-.coverage
-.vagrant
-.idea
+
+# IDE
+.idea/
+.vscode/
 .project
 .pydevproject
+
+# Database
 *.sqlite3
-postgresql
+postgresql/
+
+# Logs
+*.log
+log.txt
+logs/
+bots/log.txt
+
+# Django
+media/
+staticfiles/
+celerybeat-schedule.db
+
+# Local configs
 local_config.js
 local_config_admin.js
 local_settings.py
-log.txt
-bots/log.txt
-deploy/tmp/*
-urlforbots.py
-celerybeat-schedule.db
-staticfiles/*
-venv/*
-env/*
-frontend/*
-media/*
 exchange/settings/local_*.py
-*.mo
-logs/
-cleanup_backups/*
-static/*
+
+# Temp / cache
+.cache/
+.coverage
+deploy/tmp/
+cleanup_backups/
+
+# Misc
+urlforbots.py
 maintenance_mode_state.txt
-docker-compose.yml
-.env
+
+# Translation
+*.mo
+
+# Allow empty folders
 !.gitkeep

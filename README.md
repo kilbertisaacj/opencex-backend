@@ -1,28 +1,188 @@
-<p align="center">
-  <a href="https://polygant.net/opencex/" target="_blank">
-    <img alt="OpenCEX Logo" width="500" src="https://github.com/Polygant/OpenCEX/blob/master/logo.png">
-  </a>
-</p>
+# OpenCEX Backend (Local Development Setup)
 
-<p align="center">
-OpenCEX is a free and open source cryptocurrency exchange platform.<br>
-Developed by <a href="https://polygant.net" target="_blank">Polygant</a>.  
+## 📌 Overview
 
-<p align="center">
-<a href="https://polygant.notion.site/OpenCEX-Help-Center-8cf8c842bde947c3818a615a88ceef9c" target="_blank">OpenCEX documentation</a> | <a href="https://t.me/opencex" target="_blank">Telegram chat</a>
-</p>
+This repository contains the backend service of the OpenCEX crypto exchange platform.
+It is built using **Django** and supports trading, wallets, and asynchronous processing via Celery.
 
-> [!CAUTION]
-> This repository is not maintained.  
-> The code is provided as-is.
+---
 
-<p align="center"><b>Please go to the main repo to install OpenCEX <a href="https://github.com/Polygant/OpenCEX/">https://github.com/Polygant/OpenCEX/</a></b></p>
+## 🛠 Tech Stack
 
-## Can I hire you guys?
+* Python 3.8
+* Django
+* PostgreSQL
+* Redis
+* RabbitMQ
+* Celery
 
-OpenCEX was created and backed by Polygant, and is supported through all the years. You can request a consultation or order web and mobile development services by Polygant, just visit our site. 😎
+---
 
-Say hi: [hello@polygant.net](mailto:hello@polygant.net) . We will be happy to work with you!
+## ⚙️ Prerequisites
 
-## License
-Apache License, Version 2.0
+Make sure the following are installed:
+
+* Python 3.8+
+* pip
+* Docker
+* Git
+
+---
+
+## 🚀 Setup Instructions (Local Development)
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/kilbertisaacj/opencex-backend.git
+cd backend
+```
+
+---
+
+### 2. Create Virtual Environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+---
+
+### 3. Install Dependencies
+
+```bash
+pip install setuptools==40
+pip install -r requirements.txt
+```
+
+---
+
+### 4. Configure Environment Variables
+
+Create a `.env` file:
+
+```bash
+nano .env
+```
+
+Add:
+
+```env
+DEBUG=True
+SECRET_KEY=your-secret-key
+
+DB_NAME=opencex
+DB_USER=opencex
+DB_PASS=opencex
+DB_HOST=localhost
+DB_PORT=5432
+
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+AMQP_HOST=localhost
+AMQP_PORT=5672
+AMQP_USER=guest
+AMQP_PASS=guest
+```
+
+---
+
+### 5. Run Required Services (Docker)
+
+#### PostgreSQL
+
+```bash
+docker run -d --name postgres -p 5432:5432 \
+-e POSTGRES_DB=opencex \
+-e POSTGRES_USER=opencex \
+-e POSTGRES_PASSWORD=opencex postgres:14
+```
+
+#### Redis
+
+```bash
+docker run -d --name redis -p 6379:6379 redis
+```
+
+#### RabbitMQ
+
+```bash
+docker run -d --name rabbitmq -p 5672:5672 rabbitmq:3-management
+```
+
+---
+
+### 6. Apply Migrations
+
+```bash
+python manage.py migrate
+```
+
+---
+
+### 7. Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+---
+
+### 8. Run Server
+
+```bash
+python manage.py runserver
+```
+
+Access:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+### 9. Run Celery Worker (Optional)
+
+```bash
+celery -A exchange worker -l info
+```
+
+---
+
+## 📂 Project Structure
+
+```
+backend/
+ ├── exchange/
+ ├── apps/
+ ├── manage.py
+ ├── requirements.txt
+```
+
+---
+
+## 🔗 Services
+
+| Service    | URL / Port             |
+| ---------- | ---------------------- |
+| Backend    | http://127.0.0.1:8000  |
+| PostgreSQL | localhost:5432         |
+| Redis      | localhost:6379         |
+| RabbitMQ   | http://localhost:15672 |
+
+---
+
+## ⚠️ Notes
+
+* Do not commit `.env` file
+* Ensure Docker services are running before starting backend
+* This setup is for development only
+
+---
+
+## 📧 Maintainer
+
+Kilbert Isaac
