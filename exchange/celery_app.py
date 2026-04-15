@@ -6,10 +6,12 @@ from exchange.settings import env
 
 pickling_support.install()
 
+from django.apps import apps
 import django
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'exchange.settings')
-django.setup()
+if not apps.ready:
+    django.setup()
 
 from lib.cryptointegrator.tasks import generate_crypto_schedule
 from cryptocoins.evm.manager import evm_handlers_manager

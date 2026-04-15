@@ -23,15 +23,21 @@ LOGGING = {
     'handlers': {
         'console': {
             'class': 'logging.StreamHandler',
+            'filters': ['static_fields'],
+        },
+        'kafka': {
+            'class': 'exchange.loggers.KafkaLoggingHandler',
+            'topic': 'exchange-logs',
+            'filters': ['static_fields'],
         },
     },
     'loggers': {
         '': {
-            'handlers': ['console'],
+            'handlers': ['console', 'kafka'],
             'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
         },
         'BitcoinRPC': {
-            'handlers': ['console'],
+            'handlers': ['console', 'kafka'],
             'level': os.getenv('DJANGO_LOG_LEVEL', 'INFO'),
         },
     },
